@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Moja Galeria Zdjęć</title>
+    <style>
+        /* Tło i ogólny wygląd - Jasno i przejrzyście */
+        body {
+            background-color: #f0f2f5; /* Bardzo jasny szary, żeby nie raził w oczy */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        h1 { color: #333; margin-bottom: 20px; }
+
+        /* Kontener na pokaz slajdów */
+        .slider {
+            width: 90%;
+            max-width: 900px;
+            position: relative;
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Styl zdjęć */
+        .slide {
+            display: none; /* Ukryte domyślnie */
+            width: 100%;
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            display: block;
+        }
+
+        /* Przyciski do przewijania */
+        .nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 24px;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover { background: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.2); }
+        .prev { left: 25px; }
+        .next { right: 25px; }
+
+    </style>
+</head>
+<body>
+
+    <h1>Mój Album Zdjęć</h1>
+
+    <div class="slider">
+        <div class="slide"><img src="zdjecie1.jpg" alt="Foto 1"></div>
+        <div class="slide"><img src="zdjecie2.jpg" alt="Foto 2"></div>
+        <div class="slide"><img src="zdjecie3.jpg" alt="Foto 3"></div>
+
+        <button class="nav-btn prev" onclick="changeSlide(-1)">❮</button>
+        <button class="nav-btn next" onclick="changeSlide(1)">❯</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll(".slide");
+
+        function showSlide(index) {
+            // Jeśli dojdziemy do końca, wracamy do początku
+            if (index >= slides.length) currentSlide = 0;
+            else if (index < 0) currentSlide = slides.length - 1;
+            else currentSlide = index;
+
+            // Ukryj wszystkie zdjęcia
+            slides.forEach(s => s.style.display = "none");
+            // Pokaż tylko to jedno wybrane
+            slides[currentSlide].style.display = "block";
+        }
+
+        function changeSlide(n) {
+            showSlide(currentSlide + n);
+        }
+
+        // Uruchomienie pierwszego slajdu na start
+        showSlide(0);
+    </script>
+
+</body>
+</html>
